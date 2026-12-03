@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="824" viewBox="24 10 492 412" role="img" aria-labelledby="t">
+  <title id="t">Construction workers assembling a database with a tower crane</title>
+  <defs>
+    <g id="worker">
+      <rect x="-6" y="-16" width="5" height="16" rx="1.5" fill="#3D4A6B"/>
+      <rect x="1" y="-16" width="5" height="16" rx="1.5" fill="#3D4A6B"/>
+      <rect x="-8" y="-37" width="16" height="22" rx="3" fill="#FF8A00"/>
+      <rect x="-8" y="-29" width="16" height="3" fill="#FFFFFF" opacity="0.85"/>
+      <circle cx="0" cy="-44" r="7" fill="#F1C27D"/>
+      <path d="M-8 -45 A8 8 0 0 1 8 -45 Z" fill="#FFC21A"/>
+      <rect x="-10" y="-46" width="20" height="2.5" rx="1" fill="#FFC21A"/>
+    </g>
+  </defs>
+
+  <!-- ground -->
+  <ellipse cx="270" cy="404" rx="240" ry="16" fill="#6C707E" opacity="0.18"/>
+
+  <!-- tower crane: mast -->
+  <g stroke="#E0A800" stroke-width="3" fill="none">
+    <line x1="92" y1="62" x2="92" y2="400"/>
+    <line x1="112" y1="62" x2="112" y2="400"/>
+    <path d="M92 400 L112 380 L92 360 L112 340 L92 320 L112 300 L92 280 L112 260 L92 240 L112 220 L92 200 L112 180 L92 160 L112 140 L92 120 L112 100 L92 80"/>
+    <!-- jib and counter-jib -->
+    <line x1="40" y1="70" x2="420" y2="70"/>
+    <line x1="40" y1="84" x2="420" y2="84"/>
+    <path d="M120 84 L132 70 L144 84 L156 70 L168 84 L180 70 L192 84 L204 70 L216 84 L228 70 L240 84 L252 70 L264 84 L276 70 L288 84 L300 70 L312 84 L324 70 L336 84 L348 70 L360 84 L372 70 L384 84 L396 70 L408 84 L420 70"/>
+    <!-- apex and ties -->
+    <path d="M92 62 L102 22 L112 62"/>
+    <line x1="102" y1="22" x2="420" y2="70" stroke-width="1.5"/>
+    <line x1="102" y1="22" x2="40" y2="70" stroke-width="1.5"/>
+  </g>
+  <rect x="36" y="86" width="34" height="26" rx="2" fill="#6C707E"/>
+  <rect x="112" y="86" width="26" height="22" rx="3" fill="#FFC21A"/>
+  <rect x="118" y="90" width="14" height="9" rx="1.5" fill="#BFD4FB"/>
+  <rect x="86" y="398" width="32" height="8" rx="1" fill="#6C707E"/>
+
+  <!-- trolley, cable, hook, rigging -->
+  <rect x="290" y="84" width="20" height="8" rx="1.5" fill="#6C707E"/>
+  <line x1="300" y1="92" x2="300" y2="140" stroke="#6C707E" stroke-width="2"/>
+  <path d="M300 140 v8 a5 5 0 1 1 -5 5" fill="none" stroke="#6C707E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="300" y1="148" x2="222" y2="178" stroke="#6C707E" stroke-width="1.5"/>
+  <line x1="300" y1="148" x2="378" y2="178" stroke="#6C707E" stroke-width="1.5"/>
+
+  <!-- database: disc being lowered -->
+  <g>
+    <path d="M222 178 v34 a78 19 0 0 0 156 0 v-34 Z" fill="#3574F0"/>
+    <path d="M222 195 a78 19 0 0 0 156 0" fill="none" stroke="#BFD4FB" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="300" cy="178" rx="78" ry="19" fill="#6E9CF7"/>
+  </g>
+  <!-- motion marks -->
+  <g stroke="#6C707E" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <line x1="206" y1="190" x2="206" y2="206"/>
+    <line x1="394" y1="190" x2="394" y2="206"/>
+  </g>
+
+  <!-- database: stacked discs -->
+  <g>
+    <path d="M210 330 v44 a90 22 0 0 0 180 0 v-44 Z" fill="#2A5FCC"/>
+    <path d="M210 345 a90 22 0 0 0 180 0" fill="none" stroke="#BFD4FB" stroke-width="2" opacity="0.6"/>
+    <path d="M210 360 a90 22 0 0 0 180 0" fill="none" stroke="#BFD4FB" stroke-width="2" opacity="0.6"/>
+    <ellipse cx="300" cy="330" rx="90" ry="22" fill="#4A82F2"/>
+    <path d="M210 284 v46 a90 22 0 0 0 180 0 v-46 Z" fill="#3574F0"/>
+    <path d="M210 299 a90 22 0 0 0 180 0" fill="none" stroke="#BFD4FB" stroke-width="2" opacity="0.7"/>
+    <path d="M210 314 a90 22 0 0 0 180 0" fill="none" stroke="#BFD4FB" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="300" cy="284" rx="90" ry="22" fill="#6E9CF7"/>
+    <!-- row cells on the top face -->
+    <g stroke="#BFD4FB" stroke-width="1.5" opacity="0.8" fill="none">
+      <ellipse cx="300" cy="284" rx="62" ry="14"/>
+      <line x1="270" y1="272" x2="270" y2="296"/>
+      <line x1="330" y1="272" x2="330" y2="296"/>
+    </g>
+  </g>
+
+  <!-- workers on the database: one guides the load, one bolts -->
+  <use href="#worker" x="252" y="290"/>
+  <line x1="246" y1="250" x2="236" y2="234" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="258" y1="252" x2="268" y2="262" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+  <use href="#worker" x="350" y="292"/>
+  <line x1="344" y1="256" x2="334" y2="268" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="356" y1="256" x2="368" y2="246" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M368 246 l8 -6 l3 3 l-8 6 Z" fill="#6C707E"/>
+
+  <!-- scaffold with a worker checking the plan -->
+  <g stroke="#6C707E" stroke-width="3">
+    <line x1="410" y1="250" x2="410" y2="400"/>
+    <line x1="470" y1="250" x2="470" y2="400"/>
+    <line x1="410" y1="325" x2="470" y2="325"/>
+    <line x1="410" y1="400" x2="470" y2="325" stroke-width="1.5"/>
+    <line x1="410" y1="325" x2="470" y2="250" stroke-width="1.5"/>
+  </g>
+  <rect x="404" y="321" width="72" height="6" rx="1" fill="#C9A26B"/>
+  <use href="#worker" x="446" y="321"/>
+  <rect x="428" y="282" width="12" height="15" rx="1.5" fill="#FFFFFF" stroke="#6C707E" stroke-width="1.5"/>
+  <line x1="431" y1="287" x2="437" y2="287" stroke="#3574F0" stroke-width="1.5"/>
+  <line x1="431" y1="291" x2="437" y2="291" stroke="#3574F0" stroke-width="1.5"/>
+  <line x1="440" y1="289" x2="436" y2="292" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- worker on the ground with a traffic cone -->
+  <use href="#worker" x="160" y="402"/>
+  <line x1="166" y1="370" x2="178" y2="360" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 402 l8 -24 l8 24 Z" fill="#FF8A00"/>
+  <rect x="187" y="390" width="10" height="3" fill="#FFFFFF"/>
+</svg>
