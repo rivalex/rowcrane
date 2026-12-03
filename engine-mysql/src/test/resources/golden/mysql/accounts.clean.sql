@@ -1,0 +1,21 @@
+CREATE TABLE app.accounts (
+    id int unsigned NOT NULL AUTO_INCREMENT,
+    email varchar(100) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL,
+    name varchar(100) NOT NULL COMMENT 'Display name',
+    label varchar(30) DEFAULT 'CURRENT_TIMESTAMP',
+    quoted varchar(30) DEFAULT 'it''s',
+    created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    seen_at datetime(3) DEFAULT CURRENT_TIMESTAMP(3),
+    status enum('new','active') NOT NULL DEFAULT 'new',
+    tags set('a','b'),
+    profile json,
+    balance decimal(10,2) NOT NULL DEFAULT '0.00',
+    active tinyint(1) NOT NULL DEFAULT '1',
+    balance_x2 decimal(12,2) GENERATED ALWAYS AS (`balance` * 2) VIRTUAL,
+    balance_x3 decimal(12,2) GENERATED ALWAYS AS (`balance` * 3) STORED,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_accounts_email (email),
+    FULLTEXT KEY ft_accounts_name (name),
+    KEY ix_accounts_name_prefix (name(10)),
+    KEY ix_accounts_status_balance (status, balance) COMMENT 'by status'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Customer accounts';

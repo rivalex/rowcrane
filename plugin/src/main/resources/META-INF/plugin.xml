@@ -1,0 +1,88 @@
+<idea-plugin>
+    <id>dev.rowcrane</id>
+    <name>Rowcrane</name>
+    <vendor url="https://github.com/rivalex/rowcrane">Rivalex</vendor>
+
+    <description><![CDATA[
+        <p><b>Rowcrane</b> does the heavy lifting DataGrip leaves to you, for PostgreSQL and MySQL: sync data between two
+        databases, compare them in seconds, dump and restore whole databases, with every change previewed before it is
+        written.</p>
+        <ul>
+          <li><b>Sync Data</b> between two databases of the same engine: a four-step wizard, a preview of every insert,
+          update and delete, and an apply that writes only what the preview shows. Every apply keeps an undo script.
+          Sync profiles are saved per project.</li>
+          <li><b>Quick Compare</b> of the tables with the same name in two databases: row counts, and the differing rows
+          with their values between databases of the same engine. Read-only.</li>
+          <li><b>Dump and Restore</b> of a whole database or of chosen tables, to gzip-compressed SQL, with real progress.
+          Restore into a new or empty database, or over chosen tables after a backup; everything is checked before
+          anything is written.</li>
+          <li><b>Structure (DDL) panel</b> with the definition of the selected table, view or sequence, clean or
+          full.</li>
+          <li><b>Environment tags</b> (Local, Development, Staging, Production) with colours in the Database tree.
+          Production, and any data source without a tag, asks for stronger confirmations.</li>
+          <li><b>Masking rules</b> keep passwords, tokens and other secrets out of the CSV exports.</li>
+        </ul>
+        <p>Rowcrane runs inside the IDE and connects only to your databases: no account, no cloud, no telemetry. Free
+        and open source under the Apache 2.0 License.</p>
+        <p><a href="https://rivalex.github.io/rowcrane/">Documentation</a> |
+        <a href="https://github.com/rivalex/rowcrane">Source code</a></p>
+        <p>Bundles the PostgreSQL JDBC Driver (BSD-2-Clause) and MySQL Connector/J (GPLv2 with the Universal FOSS
+        Exception).</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.database</depends>
+
+    <resource-bundle>messages.RowcraneBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Rowcrane" displayType="BALLOON" key="notification.group.rowcrane"/>
+        <toolWindow id="Rowcrane" anchor="right" canCloseContents="true" icon="/icons/rowcrane.svg"
+                    factoryClass="dev.rowcrane.plugin.ddl.DdlToolWindowFactory"/>
+        <applicationService serviceImplementation="dev.rowcrane.plugin.environment.EnvironmentDotSettings"/>
+        <applicationConfigurable parentId="tools" instance="dev.rowcrane.plugin.environment.EnvironmentConfigurable"
+                                 id="dev.rowcrane.environment" bundle="messages.RowcraneBundle"
+                                 key="configurable.rowcrane.name"/>
+        <database.explorer.decoration implementation="dev.rowcrane.plugin.environment.EnvironmentDecoration"/>
+        <iconLayerProvider implementation="dev.rowcrane.plugin.environment.EnvironmentLayer"/>
+        <postStartupActivity implementation="dev.rowcrane.plugin.environment.EnvironmentColourStartup"/>
+    </extensions>
+
+    <actions>
+        <action id="Rowcrane.Ddl.FullStyle"
+                class="dev.rowcrane.plugin.ddl.FullStyleAction"
+                icon="/icons/ddlSmart.svg"/>
+        <group id="Rowcrane" popup="true" icon="/icons/rowcrane.svg">
+            <action id="Rowcrane.SetEnvironment"
+                    class="dev.rowcrane.plugin.sync.SetEnvironmentAction">
+                <keyboard-shortcut keymap="$default" first-keystroke="control shift Y" second-keystroke="E"/>
+                <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta shift Y" second-keystroke="E"/>
+                <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta shift Y" second-keystroke="E"/>
+            </action>
+            <action id="Rowcrane.SyncData"
+                    class="dev.rowcrane.plugin.sync.SyncDataAction">
+                <keyboard-shortcut keymap="$default" first-keystroke="control shift Y" second-keystroke="S"/>
+                <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta shift Y" second-keystroke="S"/>
+                <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta shift Y" second-keystroke="S"/>
+            </action>
+            <action id="Rowcrane.QuickCompare"
+                    class="dev.rowcrane.plugin.compare.QuickCompareAction"/>
+            <action id="Rowcrane.DumpDatabase"
+                    class="dev.rowcrane.plugin.dump.DumpDatabaseAction">
+                <keyboard-shortcut keymap="$default" first-keystroke="control shift Y" second-keystroke="D"/>
+                <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta shift Y" second-keystroke="D"/>
+                <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta shift Y" second-keystroke="D"/>
+            </action>
+            <action id="Rowcrane.RestoreDatabase"
+                    class="dev.rowcrane.plugin.dump.RestoreDatabaseAction">
+                <keyboard-shortcut keymap="$default" first-keystroke="control shift Y" second-keystroke="R"/>
+                <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta shift Y" second-keystroke="R"/>
+                <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta shift Y" second-keystroke="R"/>
+            </action>
+            <action id="Rowcrane.ForgetDirectConnection"
+                    class="dev.rowcrane.plugin.diagnostics.ForgetDirectConnectionAction"/>
+            <add-to-group group-id="DatabaseViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="MainMenu" anchor="before" relative-to-action="WindowMenu"/>
+        </group>
+    </actions>
+</idea-plugin>

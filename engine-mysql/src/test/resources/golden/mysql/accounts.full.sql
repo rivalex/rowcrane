@@ -1,0 +1,21 @@
+CREATE TABLE `app`.`accounts` (
+    `id` int unsigned NOT NULL AUTO_INCREMENT,
+    `email` varchar(100) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL,
+    `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Display name',
+    `label` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT 'CURRENT_TIMESTAMP',
+    `quoted` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT 'it''s',
+    `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `seen_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `status` enum('new','active') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'new',
+    `tags` set('a','b') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+    `profile` json NULL DEFAULT NULL,
+    `balance` decimal(10,2) NOT NULL DEFAULT '0.00',
+    `active` tinyint(1) NOT NULL DEFAULT '1',
+    `balance_x2` decimal(12,2) GENERATED ALWAYS AS (`balance` * 2) VIRTUAL NULL,
+    `balance_x3` decimal(12,2) GENERATED ALWAYS AS (`balance` * 3) STORED NULL,
+    PRIMARY KEY (`id` ASC) USING BTREE,
+    UNIQUE KEY `uq_accounts_email` (`email` ASC) USING BTREE,
+    FULLTEXT KEY `ft_accounts_name` (`name`),
+    KEY `ix_accounts_name_prefix` (`name`(10) ASC) USING BTREE,
+    KEY `ix_accounts_status_balance` (`status` ASC, `balance` ASC) USING BTREE COMMENT 'by status'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Customer accounts';
